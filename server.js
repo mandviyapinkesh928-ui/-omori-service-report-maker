@@ -4,6 +4,9 @@ import { fileURLToPath } from "url";
 const app = express(), dir = path.dirname(fileURLToPath(import.meta.url));
 app.use(express.json({limit:"100kb"}));
 app.use(express.static(path.join(dir,"public")));
+app.get("/", (req, res) => {
+  res.sendFile(path.join(dir, "index.html"));
+});
 app.post("/api/rewrite", async (req,res) => {
   const key = process.env.OPENAI_API_KEY;
   const notes = String(req.body?.notes || "").trim();
